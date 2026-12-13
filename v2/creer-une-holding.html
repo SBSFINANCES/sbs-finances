@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faut-il créer une holding ? — SBS Finances</title>
+<meta name="description" content="La holding fait rêver beaucoup de dirigeants. Elle peut être un très bon outil, à condition de savoir à quoi elle va servir.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--n:#1B3A6B;--n2:#0F2547;--m:#4D6A99;--p:#E6ECF5;--c:#FBF8F3;--s:#F2EEE7;--t:#3E4759;--l:#DCD6CB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--c);color:var(--n);font:17px/1.6 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--n)}img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}
+.eye{margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.2vw,44px);line-height:1.12}
+.lead{color:var(--t);font-size:18px;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--n);color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:16px 28px;border-radius:999px;transition:background .2s}
+.btn:hover{background:var(--n2);color:#fff}
+.btn.o{background:transparent;color:var(--n);box-shadow:inset 0 0 0 1.5px var(--n)}.btn.o:hover{background:var(--n);color:#fff}
+.lnk{font-size:15px;font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.arrow{display:inline-block;transition:transform .2s}a:hover .arrow{transform:translateX(4px)}
+section{padding:120px 0}
+.rule{border:0;border-top:1px solid var(--l);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+</style>
+<style>
+header{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-color:var(--l)}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:19px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.logo img{height:44px;width:auto}.logo span span{font-weight:500}
+nav.mn{display:flex;align-items:center;gap:34px}
+.dd{position:relative}
+.dd>button{background:none;border:0;font:inherit;font-size:15px;font-weight:500;color:var(--n);padding:30px 0;cursor:pointer;display:flex;align-items:center;gap:7px}
+.dd>button svg{transition:transform .2s}
+.dd:hover>button svg,.dd:focus-within>button svg{transform:rotate(180deg)}
+.pan{position:absolute;top:100%;left:-28px;min-width:300px;background:#fff;border-top:2px solid var(--n);padding:12px 0;box-shadow:0 18px 40px rgba(15,37,71,.10);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s}
+.dd:hover .pan,.dd:focus-within .pan{opacity:1;visibility:visible;transform:none}
+.pan a{display:block;padding:11px 28px;font-size:15px;text-decoration:none;white-space:nowrap}
+.pan a:hover,.pan a:focus{background:var(--p)}
+.hb .btn{padding:13px 22px;white-space:nowrap}
+.burger{display:none;margin-left:-8px;background:none;border:0;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:1120px){
+ nav.mn{display:none;position:absolute;top:84px;left:0;right:0;background:var(--c);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 24px;border-bottom:1px solid var(--l);max-height:calc(100vh - 84px);overflow:auto}
+ nav.mn.open{display:flex}
+ .dd>button{padding:16px 0;width:100%;justify-content:space-between;border-bottom:1px solid var(--l)}
+ .pan{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:4px 0 10px;display:none;background:transparent}
+ .dd.op .pan{display:block}
+ .pan a{padding:9px 12px}
+ .hb>.btn{padding:10px 16px;font-size:14px}.hb>.btn .l{display:none}.burger{display:flex}
+ nav.mn .btn{margin-top:18px;justify-content:center}
+}
+@media(min-width:1121px){nav.mn .btn{display:none}}
+</style><style>@media(max-width:440px){.logo>span{display:none}}</style>
+<style>
+.ph1{padding:0;background:var(--p)}
+.ph1 .w{padding-top:88px;padding-bottom:96px}
+.crumb{font-size:13px;color:var(--m);margin:0 0 28px}.crumb a{color:var(--m)}
+.ph1 h1{font-size:clamp(34px,3.8vw,54px);line-height:1.08;max-width:900px}
+.ph1 .lead{margin:26px 0 0;font-size:19px;max-width:720px}
+.ph1 .hb2{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start}
+.two p{color:var(--t);margin:0 0 16px}
+.ql{list-style:none;margin:0;padding:0;border-top:1px solid var(--l)}
+.ql li{padding:18px 0;border-bottom:1px solid var(--l);font-size:clamp(18px,1.6vw,21px);line-height:1.4;display:flex;gap:18px}
+.ql li::before{content:"?";flex:none;width:30px;height:30px;border-radius:50%;background:var(--p);color:var(--n);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:48px}
+.pr h3{font-size:17px;font-weight:600;padding-bottom:14px;border-bottom:2px solid var(--n);margin-bottom:6px}
+.pr ul{list-style:none;margin:0;padding:0}
+.pr li{padding:11px 0;border-bottom:1px solid var(--l);font-size:15.5px;color:var(--t)}
+.pr li em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--m);margin-left:6px;white-space:nowrap}
+.bn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:48px}
+.bn div{border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.bn b{display:block;font-size:19px;font-weight:600;margin-bottom:8px;color:#fff}.bn span{color:#C9D3E3;font-size:15.5px}
+.dark{background:var(--n);color:#fff}.dark h2{color:#fff}.dark .eye{color:#A9B6CB}
+.lv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center;margin-top:48px}
+.lv ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--l)}
+.lv li{padding:14px 0;border-bottom:1px solid var(--l);font-weight:500;display:flex;gap:12px;align-items:center}
+.lv li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--n)}
+.lvs{display:grid;gap:24px}
+.exb{background:#fff;border-left:3px solid var(--n);padding:40px 44px;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.exb b{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-bottom:10px}
+.exb p{margin:0;color:var(--t);font-size:16px}
+.exn{font-size:13px;color:#6B7385;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:48px;counter-reset:s}
+.steps div{counter-increment:s;border-top:2px solid var(--n);padding-top:18px}
+.steps div::before{content:"0" counter(s);display:block;font-size:13px;font-weight:600;color:var(--m);margin-bottom:8px}
+.steps b{display:block;font-size:18px;font-weight:600;margin-bottom:6px}.steps span{color:var(--t);font-size:15.5px}
+.faq{margin-top:40px;max-width:900px;border-top:1px solid var(--l)}
+.faq details{border-bottom:1px solid var(--l);padding:20px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--m);flex:none}.faq details[open] summary::after{content:"−"}
+.faq details p{margin:12px 0 0;color:var(--t);max-width:780px}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:40px;border-top:1px solid var(--l)}
+.rel a{display:flex;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--l);text-decoration:none;font-weight:500;font-size:17px}
+.rel a:hover{color:var(--m)}
+.cta2{background:var(--s);padding:88px 0}
+.cta2 .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px}
+.cta2 h2{max-width:720px}
+.note{background:var(--s);padding:20px 24px;border-radius:4px;font-size:15px;color:var(--t);margin-top:32px;max-width:900px}
+.feat{background:var(--n2);color:#fff;padding:56px;border-radius:4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.feat h3{font-size:clamp(26px,2.4vw,34px);color:#fff}.feat p{color:#C9D3E3}
+.feat .eye{color:#A9B6CB}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;position:relative}
+.tl div{padding:28px 24px 0 0;border-top:2px solid var(--n);position:relative}
+.tl div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--n)}
+.tl b{display:block;font-size:20px;font-weight:600;margin-bottom:8px}.tl span{font-size:15.5px;color:var(--t)}
+.ven{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;gap:0;margin-top:48px}
+.ven .bx{background:#fff;padding:32px;border-radius:4px;border:1px solid var(--l)}
+.ven .bx h3{font-size:20px;margin-bottom:12px}.ven .bx ul{margin:0;padding-left:18px;color:var(--t);font-size:15.5px;display:grid;gap:6px}
+.ven .mid{text-align:center;font-size:13px;font-weight:600;color:var(--m)}
+.ven .mid svg{display:block;margin:0 auto 8px}
+@media(max-width:1000px){.pr{grid-template-columns:1fr 1fr}.bn{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.rel{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr 1fr;row-gap:36px}}
+@media(max-width:800px){.two,.lv,.feat{grid-template-columns:1fr;gap:36px}.exb{grid-template-columns:1fr;padding:28px 24px}.feat{padding:32px 24px}.ven{grid-template-columns:1fr}.ven .mid{padding:16px 0}}
+@media(max-width:560px){.pr,.bn,.steps,.rel,.tl{grid-template-columns:1fr}}
+</style>
+<style>
+.doc{background:#fff;border:1px solid #DCD6CB;border-radius:6px;box-shadow:0 24px 48px rgba(15,37,71,.08);padding:28px;font-size:14px;color:#1B3A6B}
+.doc-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid #E6E1D8;padding-bottom:14px;margin-bottom:18px}
+.doc-h b{font-size:16px;font-weight:600}.doc-h span{font-size:12px;color:#6B7385}
+.fict{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8A5A00;background:#FFF4D9;border-radius:999px;padding:3px 10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpis div{background:#F4F6FA;border-radius:4px;padding:12px}
+.kpis small{display:block;font-size:11px;color:#6B7385}.kpis strong{display:block;font-size:19px;font-weight:600;margin-top:2px}
+.kpis em{font-style:normal;font-size:11px;font-weight:600}.up{color:#1F7A4D}.dn{color:#B2442E}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;border-bottom:1px solid #DCD6CB;padding-top:8px}
+.bars div{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
+.bars i{flex:1;display:block;background:#1B3A6B;border-radius:2px 2px 0 0}.bars i.b{background:#BFCBE0}
+.bl{display:flex;gap:6px;font-size:10px;color:#6B7385;margin-top:6px}.bl span{flex:1;text-align:center}
+.leg{display:flex;gap:16px;font-size:11px;color:#6B7385;margin-top:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th,table.dt td{padding:8px 6px;border-bottom:1px solid #EEE9E0;text-align:right;white-space:nowrap}
+table.dt th:first-child,table.dt td:first-child{text-align:left;white-space:normal}
+table.dt thead th{font-size:11px;font-weight:600;color:#6B7385;text-transform:uppercase;letter-spacing:.05em}
+table.dt tr.t td{font-weight:600;border-top:1.5px solid #1B3A6B}
+.dtw{overflow-x:auto}
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.org .n{border:1.5px solid #1B3A6B;border-radius:4px;padding:10px 10px;text-align:center;background:#fff;min-width:0}
+.org .n b{display:block;font-size:13px}.org .n span{font-size:11px;color:#6B7385}
+.org .n.top{background:#1B3A6B;color:#fff;min-width:200px}.org .n.top span{color:#C9D3E3}
+.org .v{width:1.5px;height:22px;background:#1B3A6B}
+.org .row{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;position:relative;padding-top:22px;width:100%}
+.org .row::before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;height:1.5px;background:#1B3A6B}
+.org .c{display:flex;flex-direction:column;align-items:center;position:relative;flex:1 1 0}.org .c .n{width:100%}
+.org .c::before{content:"";width:1.5px;height:22px;background:#1B3A6B;position:absolute;top:-22px}
+.org .pct{font-size:11px;font-weight:600;color:#4D6A99;margin-bottom:4px}
+.orgl{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:18px;font-size:11px;color:#6B7385}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cmp div{border:1px solid #E6E1D8;border-radius:4px;padding:14px}
+.cmp div.on{border-color:#1B3A6B;box-shadow:inset 0 0 0 1px #1B3A6B}
+.cmp h5{margin:0 0 10px;font-size:13px}.cmp p{margin:0 0 6px;font-size:12px;color:#3E4759;display:flex;justify-content:space-between;gap:8px}
+.cmp p b{color:#1B3A6B}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{grid-template-columns:1fr}.doc{padding:18px}}
+</style>
+<style>
+footer{background:var(--n2);color:#C9D3E3;font-size:14.5px}
+.fgd{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px;padding:72px 0 48px}
+footer h4{margin:0 0 14px;color:#fff;font-size:14px;font-weight:600}
+footer a{color:#C9D3E3;text-decoration:none;display:block;padding:4px 0}footer a:hover{color:#fff}
+.flg{filter:brightness(0) invert(1);height:40px;width:auto;margin-bottom:16px}
+.fb{border-top:1px solid rgba(255,255,255,.14);padding:24px 0 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#A9B6CB}
+.fb a{display:inline;color:#A9B6CB;margin-left:20px}
+@media(max-width:900px){.fgd{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fgd{grid-template-columns:1fr}.w{padding:0 20px}section{padding:80px 0}}
+</style>
+
+<style>.hb>.btn .m{display:none}@media(max-width:1120px){.hb>.btn{margin-left:auto}.hb>.btn .l{display:none}.hb>.btn .m{display:inline}.hi{min-height:220px!important}}</style>
+<!-- canonical, à activer au raccordement du domaine : <link rel="canonical" href="https://www.sbs-experts.com/creer-une-holding.html"> -->
+<meta property="og:site_name" content="SBS Finances">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Faut-il créer une holding ? — SBS Finances">
+<meta property="og:description" content="La holding fait rêver beaucoup de dirigeants. Elle peut être un très bon outil, à condition de savoir à quoi elle va servir.">
+<meta property="og:url" content="https://sbsfinances.github.io/sbs-finances/v2/creer-une-holding.html">
+<meta property="og:image" content="https://sbsfinances.github.io/sbs-finances/v2/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B3A6B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Tag Manager / GA4 : insérer ici l'extrait GTM (identifiant à fournir) uniquement avec un bandeau de consentement conforme. -->
+<!-- Google Search Console : insérer ici la balise meta google-site-verification fournie par Search Console. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://sbsfinances.github.io/sbs-finances/v2/"}, {"@type": "ListItem", "position": 2, "name": "Fiches conseils", "item": "https://sbsfinances.github.io/sbs-finances/v2/actualites.html#fiches"}, {"@type": "ListItem", "position": 3, "name": "Fiches conseils", "item": "https://sbsfinances.github.io/sbs-finances/v2/creer-une-holding.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Faut-il créer une holding ?", "description": "La holding fait rêver beaucoup de dirigeants. Elle peut être un très bon outil, à condition de savoir à quoi elle va servir.", "inLanguage": "fr-FR", "datePublished": "2026-12-13", "dateModified": "2026-12-14", "author": {"@type": "Person", "name": "Brian Sberro", "jobTitle": "Expert-comptable"}, "publisher": {"@type": "Organization", "name": "SBS Finances", "logo": {"@type": "ImageObject", "url": "https://sbsfinances.github.io/sbs-finances/v2/logo.png"}}, "mainEntityOfPage": "https://sbsfinances.github.io/sbs-finances/v2/creer-une-holding.html"}</script>
+</head>
+<body>
+<header id="top">
+<div class="w hb">
+<a class="logo" href="index.html" aria-label="SBS Finances, accueil"><img src="logo.png" alt="" width="32" height="44"><span>SBS <span>FINANCES</span></span></a>
+<nav class="mn" id="mn" aria-label="Navigation principale">
+<div class="dd"><button type="button" aria-expanded="false">Le cabinet<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="pan"><a href="cabinet.html#histoire">Notre histoire</a><a href="cabinet.html#approche">Notre approche</a><a href="cabinet.html">Notre équipe</a><a href="partenaires.html">Nos partenaires</a><a href="carrieres.html">Carrières</a></div></div>
+<div class="dd"><button type="button" aria-expanded="false">Nos expertises<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="pan" style="min-width:380px"><a href="expertise-comptable.html">01 — Expertise comptable et externalisation</a><a href="fiscalite-strategie-fiscale.html">02 — Fiscalité et stratégie fiscale</a><a href="pilotage-direction-financiere.html">03 — Pilotage et direction financière</a><a href="creation-structuration-transmission.html">04 — Création, structuration et transmission</a><a href="immobilier-patrimoine.html">05 — Immobilier et patrimoine du dirigeant</a><a href="social-ressources-humaines.html">06 — Social et ressources humaines</a><a href="groupes-holdings.html" style="border-top:1px solid #E6E1D8;margin-top:6px;padding-top:14px">Groupes et holdings</a><a href="missions-ponctuelles.html">Missions ponctuelles</a><a href="vos-enjeux.html">Vos enjeux</a></div></div>
+<div class="dd"><button type="button" aria-expanded="false">Vous êtes<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="pan"><a href="creation-structuration-transmission.html">Créateur d’entreprise</a><a href="pilotage-direction-financiere.html">Dirigeant de PME</a><a href="groupes-holdings.html">Groupe de sociétés</a><a href="immobilier-patrimoine.html">Investisseur immobilier</a><a href="changer-expert-comptable.html">Vous changez d’expert-comptable</a></div></div>
+<div class="dd"><button type="button" aria-expanded="false">Ressources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<div class="pan"><a href="actualites.html#reglementaire">Actualités</a><a href="actualites.html#fiches">Fiches conseils</a><a href="prevision-tresorerie.html">Guide : prévision de trésorerie</a><a href="ressources.html#documentation">Documentation</a><a href="questions.html">Questions fréquentes</a></div></div>
+<a class="btn" href="contact.html">Prendre rendez-vous</a>
+</nav>
+<a class="btn" href="contact.html"><span class="l">Prendre rendez-vous</span><span class="m">Rendez-vous</span></a>
+<button class="burger" id="bg" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mn"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+<main>
+<style>
+.lc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px;margin-top:36px;border-top:1px solid var(--l)}
+.lc .card{padding:26px 0;border-bottom:1px solid var(--l);background:none;border-radius:0}
+.lc a.card{text-decoration:none;display:flex;flex-direction:column;gap:8px}.lc a.card:hover h3{color:var(--m)}
+.lc h3{font-size:19px;font-weight:600;margin:0 0 8px}.lc p{margin:0;color:var(--t);font-size:15.5px}
+.lc ul{margin:8px 0 0;padding-left:18px;color:var(--t);font-size:15.5px;display:grid;gap:5px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+.btn2{display:inline-flex;color:var(--n);text-decoration:none;font-size:15px;font-weight:600;padding:14px 26px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--n)}
+.sec2 p{color:var(--t);max-width:820px}
+article.post{max-width:780px}article.post h2{font-size:26px;margin:44px 0 12px}article.post p,article.post li{color:var(--t)}
+table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin-top:16px;background:#fff}
+table.t th,table.t td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--l);vertical-align:top}table.t th{background:var(--p);font-weight:600}
+.tw{overflow-x:auto}
+form.f{display:grid;gap:16px;max-width:640px;margin-top:24px}form.f label{font-size:15px;font-weight:600;display:grid;gap:6px}
+form.f input,form.f textarea,form.f select{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #A9B6CB;border-radius:6px;background:#fff;color:var(--n)}
+form.f input:focus,form.f textarea:focus,form.f select:focus{outline:2px solid var(--n);outline-offset:1px}
+</style><section class="ph1"><div class="w"><p class="crumb"><a href="index.html">Accueil</a> / <a href="actualites.html#fiches">Fiches conseils</a></p><h1>Faut-il créer une holding ?</h1><p class="lead">La holding fait rêver beaucoup de dirigeants. Elle peut être un très bon outil, à condition de savoir à quoi elle va servir.</p></div></section>
+<div class="w"><section class="sec"><article class="post"><p class="tag">Groupes et holdings</p><h2>À quoi sert une holding</h2>
+<ul><li>Faire remonter les bénéfices d’une ou plusieurs sociétés pour les réinvestir.</li><li>Regrouper plusieurs activités sous un même toit.</li><li>Faciliter un rachat d’entreprise ou une transmission.</li></ul>
+<h2>Les régimes qui la rendent intéressante</h2>
+<p><strong>Le régime mère-fille</strong> : si la holding détient au moins 5 % du capital de sa filiale pendant au moins deux ans, les dividendes reçus sont presque totalement exonérés d’impôt sur les sociétés ; seule une quote-part de frais de 5 % est imposée.</p>
+<p><strong>L’intégration fiscale</strong> : à partir de 95 % de détention, les résultats des sociétés du groupe peuvent être additionnés, ce qui permet de compenser les bénéfices des unes avec les pertes des autres.</p>
+<h2>Les limites</h2>
+<p>Une holding, c’est une société de plus : une comptabilité, des formalités, un coût annuel. L’argent qui y remonte n’est pas dans votre poche ; le distribuer à titre personnel reste imposé. Elle n’a de sens que si vous avez un projet de réinvestissement, de développement ou de transmission.</p>
+<h2>Notre conseil</h2>
+<p>Avant de créer une holding, posez-vous la question de l’usage des fonds dans les cinq prochaines années. Nous vous aidons à chiffrer l’intérêt réel du montage.</p><div class="note">Cette fiche donne des repères généraux, à jour en décembre 2026. Chaque situation est différente : parlons-en avant de décider.</div></article></section><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">À lire aussi</h2><div class="lc"><a class="card" href="remuneration-ou-dividendes.html"><span class="tag">Fiche conseil</span><h3>Rémunération ou dividendes : comment arbitrer ?</h3><p>Chaque année, le dirigeant de société à l’impôt sur les sociétés se pose la question : se verser un salaire,…</p></a><a class="card" href="sci-ir-ou-is.html"><span class="tag">Fiche conseil</span><h3>SCI à l’IR ou à l’IS : sur quels critères choisir ?</h3><p>La SCI est l’outil le plus courant pour détenir de l’immobilier à plusieurs ou pour loger ses locaux…</p></a><a class="card" href="facture-electronique-calendrier.html"><span class="tag">Fiche conseil</span><h3>Facture électronique : le calendrier et ce qu’il faut faire maintenant</h3><p>La réforme de la facturation électronique est entrée dans sa première phase. Voici les dates à retenir et les…</p></a></div></section></div>
+<section class="cta2" style="margin-top:96px"><div class="w"><h2>Parlons de votre situation, sans engagement.</h2><a class="btn" href="contact.html">Prendre rendez-vous</a></div></section>
+</main>
+<footer>
+<div class="w fgd">
+<div><img class="flg" src="logo.png" alt="Logo SBS Finances" width="29" height="40" loading="lazy"><p style="margin:0 0 6px;color:#fff;font-weight:600">SBS Finances</p><p style="margin:0">Cabinet d’expertise comptable<br>3 rue Sacrot, 94160 Saint-Mandé<br>brian.sberro@sbs-experts.com</p></div>
+<div><h4>Le cabinet</h4><a href="cabinet.html#histoire">Notre histoire</a><a href="cabinet.html#approche">Notre approche</a><a href="partenaires.html">Nos partenaires</a><a href="carrieres.html">Carrières</a></div>
+<div><h4>Nos expertises</h4><a href="expertise-comptable.html">Expertise comptable et externalisation</a><a href="fiscalite-strategie-fiscale.html">Fiscalité et stratégie fiscale</a><a href="pilotage-direction-financiere.html">Pilotage et direction financière</a><a href="creation-structuration-transmission.html">Création, structuration et transmission</a><a href="immobilier-patrimoine.html">Immobilier et patrimoine du dirigeant</a><a href="social-ressources-humaines.html">Social et ressources humaines</a><a href="missions-ponctuelles.html">Missions ponctuelles</a></div>
+<div><h4>Ressources</h4><a href="actualites.html">Actualités</a><a href="actualites.html#fiches">Fiches conseils</a><a href="ressources.html#documentation">Documentation</a><a href="questions.html">Questions fréquentes</a></div>
+</div>
+<div class="w fb"><span>© SBS Finances · Société d’expertise comptable inscrite au Tableau de l’Ordre des experts-comptables de Paris Île-de-France</span><span><a href="mentions-legales.html">Mentions légales</a></span></div>
+</footer>
+<script>
+{
+document.documentElement.classList.add('js');
+const hd=document.getElementById('top');
+const onS=()=>hd.classList.toggle('sc',scrollY>8);onS();addEventListener('scroll',onS,{passive:true});
+const bg=document.getElementById('bg'),mn=document.getElementById('mn');
+bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+for(const d of document.querySelectorAll('.dd')){const b=d.querySelector('button');b.addEventListener('click',()=>{if(matchMedia('(max-width:1120px)').matches){const o=d.classList.toggle('op');b.setAttribute('aria-expanded',o)}})}
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const sel=t=>{for(const x of tabs){const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on}};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)sel(t)});t.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const n=tabs[(i+k+tabs.length)%tabs.length];sel(n);n.focus()}})});
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+}
+</script>
+<script>
+{/* Suivi des conversions : prépare des événements dans dataLayer. Aucun outil de mesure n'est chargé tant que GTM n'est pas installé avec un bandeau de consentement. */
+window.dataLayer=window.dataLayer||[];
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';let ev=null;
+if(h.startsWith('tel:'))ev='clic_telephone';else if(h.startsWith('mailto:'))ev='clic_email';else if(h.indexOf('contact.html')===0)ev='demande_rendez_vous';
+if(ev)window.dataLayer.push({event:ev,page:location.pathname});});
+const f=document.querySelector('form.f');if(f)f.addEventListener('submit',()=>window.dataLayer.push({event:'envoi_formulaire'}));
+}
+</script>
+</body>
+</html>

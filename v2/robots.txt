@@ -1,0 +1,5 @@
+# Fichier préparé pour la racine de https://www.sbs-experts.com/ lors de la mise en production
+User-agent: *
+Allow: /
+
+Sitemap: https://www.sbs-experts.com/sitemap.xml
