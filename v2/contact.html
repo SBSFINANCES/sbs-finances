@@ -226,15 +226,19 @@ form.f{display:grid;gap:16px;max-width:640px;margin-top:24px}form.f label{font-s
 form.f input,form.f textarea,form.f select{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #A9B6CB;border-radius:6px;background:#fff;color:var(--n)}
 form.f input:focus,form.f textarea:focus,form.f select:focus{outline:2px solid var(--n);outline-offset:1px}
 </style><section class="ph1"><div class="w"><p class="crumb"><a href="index.html">Accueil</a> / Contact</p><h1>Échangeons sur votre situation</h1><p class="lead">Un premier échange, au cabinet ou à distance, pour comprendre votre situation. Vous repartez avec une proposition écrite et chiffrée.</p></div></section>
-<div class="w"><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Nous écrire</h2><form class="f" action="mailto:brian.sberro@sbs-experts.com" method="post" enctype="text/plain">
-<label for="c-nom">Nom et prénom<input id="c-nom" name="Nom" autocomplete="name" required></label>
-<label for="c-soc">Société<input id="c-soc" name="Societe" autocomplete="organization"></label>
-<label for="c-mail">E-mail<input id="c-mail" name="Email" type="email" autocomplete="email" required></label>
-<label for="c-tel">Téléphone<input id="c-tel" name="Telephone" type="tel" autocomplete="tel"></label>
-<label for="c-sujet">Votre besoin<select id="c-sujet" name="Besoin"><option>Comptabilité et reporting</option><option>Fiscalité</option><option>Immobilier</option><option>Social</option><option>Juridique et création</option><option>Facturation électronique</option><option>Mission ponctuelle</option><option>Changement d’expert-comptable</option><option>Autre</option></select></label>
-<label for="c-msg">Votre message<textarea id="c-msg" name="Message" rows="5"></textarea></label>
-<button class="btn" type="submit" style="border:0;cursor:pointer;justify-self:start">Envoyer</button>
-</form></section><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Nous contacter directement</h2><p>E-mail : <a href="mailto:brian.sberro@sbs-experts.com">brian.sberro@sbs-experts.com</a><br>Téléphone : [à compléter]<br>Adresse : 3 rue Sacrot, 94160 Saint-Mandé</p></section></div>
+<div class="w"><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Nous écrire</h2><form class="f" id="crm-form" novalidate>
+<label for="c-nom">Nom et prénom<input id="c-nom" name="nom" autocomplete="name" required></label>
+<label for="c-soc">Société<input id="c-soc" name="societe" autocomplete="organization"></label>
+<label for="c-mail">E-mail<input id="c-mail" name="email" type="email" autocomplete="email" required></label>
+<label for="c-tel">Téléphone <span style="font-weight:400;color:var(--t)">(facultatif)</span><input id="c-tel" name="telephone" type="tel" autocomplete="tel"></label>
+<label for="c-sujet">Votre besoin<select id="c-sujet" name="prestation"><option value="expertise-comptable">Expertise comptable et externalisation</option><option value="fiscalite">Fiscalité et stratégie fiscale</option><option value="pilotage">Pilotage et direction financière</option><option value="creation">Création, structuration et transmission</option><option value="groupes-holdings">Groupes et holdings</option><option value="immobilier">Immobilier et patrimoine</option><option value="social">Social et ressources humaines</option><option value="facturation-electronique">Facturation électronique</option><option value="tresorerie">Prévision de trésorerie</option><option value="mission-ponctuelle">Mission ponctuelle</option><option value="changement-expert-comptable">Changement d’expert-comptable</option><option value="autre">Autre demande</option></select></label>
+<label for="c-msg">Votre message<textarea id="c-msg" name="message" rows="5"></textarea></label>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="c-site">Ne pas remplir<input id="c-site" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+<label for="c-rgpd" style="display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--t)"><input id="c-rgpd" name="consentement" type="checkbox" required style="width:20px;height:20px;margin-top:2px;flex:none">J’accepte que SBS Finances utilise ces informations pour répondre à ma demande. Elles ne sont ni vendues ni cédées. <a href="mentions-legales.html">En savoir plus</a></label>
+<!-- Emplacement d'un contrôle antispam complémentaire (par exemple Cloudflare Turnstile), dont le jeton doit être vérifié par le serveur du CRM. -->
+<button class="btn" type="submit" style="border:0;cursor:pointer;justify-self:start">Envoyer ma demande</button>
+<p id="crm-msg" role="status" aria-live="polite" style="margin:0;font-size:15.5px"></p>
+</form></section><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Nous contacter directement</h2><p>E-mail : <a href="mailto:brian.sberro@sbs-experts.com">brian.sberro@sbs-experts.com</a><br>Adresse : 3 rue Sacrot, 94160 Saint-Mandé</p></section></div>
 <section class="cta2" style="margin-top:96px"><div class="w"><h2>Parlons de votre situation, sans engagement.</h2><a class="btn" href="contact.html">Prendre rendez-vous</a></div></section>
 </main>
 <footer>
@@ -267,7 +271,68 @@ window.dataLayer=window.dataLayer||[];
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';let ev=null;
 if(h.startsWith('tel:'))ev='clic_telephone';else if(h.startsWith('mailto:'))ev='clic_email';else if(h.indexOf('contact.html')===0)ev='demande_rendez_vous';
 if(ev)window.dataLayer.push({event:ev,page:location.pathname});});
-const f=document.querySelector('form.f');if(f)f.addEventListener('submit',()=>window.dataLayer.push({event:'envoi_formulaire'}));
+}
+</script>
+<script>
+{/* Attribution commerciale : enregistre la première page vue, la source et les paramètres de campagne de la visite,
+   UNIQUEMENT si le visiteur a accepté la mesure d'audience (window.SBS_CONSENT.mesure === true, à positionner par le futur bandeau de consentement). */
+const ok = () => window.SBS_CONSENT && window.SBS_CONSENT.mesure === true;
+function save() {
+  try {
+    if (!ok() || sessionStorage.getItem('sbs_attr')) return;
+    const q = new URLSearchParams(location.search), u = {};
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','msclkid'].forEach(k => { if (q.get(k)) u[k] = q.get(k); });
+    sessionStorage.setItem('sbs_attr', JSON.stringify({ page_entree: location.pathname, referent: document.referrer || null, parametres: u, premiere_visite: new Date().toISOString() }));
+  } catch (e) {}
+}
+save(); window.addEventListener('sbs:consentement', save);
+}
+</script>
+<script>
+{
+/* Connexion du formulaire au CRM.
+   CRM_ENDPOINT : adresse HTTPS de l'API du CRM qui enregistre la demande (à renseigner). Tant qu'elle est vide,
+   le formulaire ouvre la messagerie du visiteur et AUCUN événement de conversion n'est envoyé. */
+const CRM_ENDPOINT = "";
+const OPEN = Date.now();
+const f = document.getElementById('crm-form'), msg = document.getElementById('crm-msg'), btn = f.querySelector('button[type=submit]');
+const ORIG = {"expertise-comptable": "expertise-comptable", "fiscalite-strategie-fiscale": "fiscalite", "pilotage-direction-financiere": "pilotage", "creation-structuration-transmission": "creation", "groupes-holdings": "groupes-holdings", "immobilier-patrimoine": "immobilier", "social-ressources-humaines": "social", "facturation-electronique": "facturation-electronique", "prevision-tresorerie": "tresorerie", "missions-ponctuelles": "mission-ponctuelle", "changer-expert-comptable": "changement-expert-comptable", "creer-une-holding": "groupes-holdings", "sci-ir-ou-is": "immobilier", "remuneration-ou-dividendes": "fiscalite", "facture-electronique-calendrier": "facturation-electronique"};
+const qs = new URLSearchParams(location.search), origine = qs.get('origine') || '';
+if (ORIG[origine]) f.prestation.value = ORIG[origine];
+const say = (t, ok) => { msg.textContent = t; msg.style.color = ok ? '#1F7A4D' : '#B2442E'; };
+function attribution() {
+  /* Données d'attribution conservées par attribution.js uniquement si le visiteur a accepté la mesure d'audience. */
+  try { return JSON.parse(sessionStorage.getItem('sbs_attr') || 'null'); } catch (e) { return null; }
+}
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  if (f.site_web.value || Date.now() - OPEN < 3000) { say('Merci, votre demande a bien été prise en compte.', true); return; }
+  const data = {
+    nom: f.nom.value.trim(), societe: f.societe.value.trim(), email: f.email.value.trim(), telephone: f.telephone.value.trim(),
+    prestation: f.prestation.value, prestation_libelle: f.prestation.options[f.prestation.selectedIndex].text, message: f.message.value.trim(),
+    consentement: f.consentement.checked, page_conversion: location.pathname, origine: origine,
+    date_demande: new Date().toISOString(), attribution: attribution()
+  };
+  if (!CRM_ENDPOINT) {
+    const a = document.querySelector('a[href^="mailto:"]');
+    const to = a ? a.getAttribute('href').replace('mailto:', '') : '';
+    const body = `Nom : ${data.nom}\nSociété : ${data.societe}\nE-mail : ${data.email}\nTéléphone : ${data.telephone}\nBesoin : ${data.prestation_libelle}\n\n${data.message}`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent('Demande de rendez-vous : ' + data.prestation_libelle)}&body=${encodeURIComponent(body)}`;
+    say('Votre messagerie va s’ouvrir avec votre demande pré-remplie. Pensez à cliquer sur « Envoyer ».', true);
+    return;
+  }
+  btn.disabled = true; say('Envoi en cours…', true);
+  try {
+    const r = await fetch(CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.status === 'ok') {
+      f.reset(); say('Merci, votre demande est bien enregistrée. Vous allez recevoir un e-mail de confirmation.', true);
+      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'demande_enregistree', prestation: data.prestation, reference: j.reference || null });
+    } else { say('Votre demande n’a pas pu être enregistrée. Merci de réessayer ou de nous écrire directement.', false); }
+  } catch (err) { say('Votre demande n’a pas pu être envoyée. Merci de réessayer ou de nous écrire directement.', false); }
+  btn.disabled = false;
+});
 }
 </script>
 </body>

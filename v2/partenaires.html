@@ -202,9 +202,9 @@ footer a{color:#C9D3E3;text-decoration:none;display:block;padding:4px 0}footer a
 <div class="pan"><a href="creation-structuration-transmission.html">Créateur d’entreprise</a><a href="pilotage-direction-financiere.html">Dirigeant de PME</a><a href="groupes-holdings.html">Groupe de sociétés</a><a href="immobilier-patrimoine.html">Investisseur immobilier</a><a href="changer-expert-comptable.html">Vous changez d’expert-comptable</a></div></div>
 <div class="dd"><button type="button" aria-expanded="false">Ressources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <div class="pan"><a href="actualites.html#reglementaire">Actualités</a><a href="actualites.html#fiches">Fiches conseils</a><a href="prevision-tresorerie.html">Guide : prévision de trésorerie</a><a href="ressources.html#documentation">Documentation</a><a href="questions.html">Questions fréquentes</a></div></div>
-<a class="btn" href="contact.html">Prendre rendez-vous</a>
+<a class="btn" href="contact.html?origine=partenaires">Prendre rendez-vous</a>
 </nav>
-<a class="btn" href="contact.html"><span class="l">Prendre rendez-vous</span><span class="m">Rendez-vous</span></a>
+<a class="btn" href="contact.html?origine=partenaires"><span class="l">Prendre rendez-vous</span><span class="m">Rendez-vous</span></a>
 <button class="burger" id="bg" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mn"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div>
 </header>
@@ -227,7 +227,7 @@ form.f input,form.f textarea,form.f select{font:inherit;font-size:16px;padding:1
 form.f input:focus,form.f textarea:focus,form.f select:focus{outline:2px solid var(--n);outline-offset:1px}
 </style><section class="ph1"><div class="w"><p class="crumb"><a href="index.html">Accueil</a> / <a href="index.html#expertises">Nos missions</a> / Partenaires</p><h1>Des spécialistes choisis, un seul interlocuteur</h1><p class="lead">Quand un sujet sort de notre cœur de métier, nous vous présentons un partenaire de confiance, nous coordonnons son intervention et nous restons votre interlocuteur.</p></div></section>
 <div class="w"><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Nos domaines partenaires</h2><div class="lc"><div class="card"><h3>Cybersécurité</h3><p>Ateliers de sensibilisation pour les dirigeants et les salariés : hameçonnage, mots de passe, fraude au virement. Nous repérons les risques et organisons les sessions.</p></div><div class="card"><h3>CIR, CII et JEI</h3><p>Éligibilité, constitution du dossier et défense en cas de contrôle, avec un cabinet spécialisé en innovation. Nous intégrons le crédit d’impôt dans vos comptes.</p></div><div class="card"><h3>Exit tax</h3><p>Anticipation d’un départ à l’étranger, calcul et sursis de paiement, avec un avocat fiscaliste. Nous préparons les chiffres et coordonnons.</p></div><div class="card"><h3>Informatique sur mesure</h3><p>Choix des outils, installation, sécurité et connexion avec votre comptabilité, avec un prestataire informatique.</p></div><div class="card"><h3>Gestion de patrimoine</h3><p>Placements, épargne retraite, prévoyance et transmission, avec un conseiller en gestion de patrimoine. Nous apportons la vision fiscale d’ensemble.</p></div></div></section><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Comment ça fonctionne</h2><div class="steps"><div><b>Nous identifions le besoin</b><span>En suivant votre dossier, nous repérons ce qui mérite l’avis d’un spécialiste.</span></div><div><b>Nous vous présentons le bon partenaire</b><span>Un professionnel choisi, dont nous connaissons le travail.</span></div><div><b>Nous coordonnons</b><span>Nous transmettons les informations utiles et suivons l’avancement.</span></div><div><b>Vous gardez un seul interlocuteur</b><span>Nous restons votre point de contact du début à la fin.</span></div></div></section><div class="note">Le devis de chaque partenaire vous est transmis tel quel. Si le cabinet perçoit une rémunération d’un partenaire, elle vous est indiquée. Le conseil en placements financiers relève d’un conseiller dûment habilité : le cabinet oriente, il ne vend pas de produits financiers.</div></div>
-<section class="cta2" style="margin-top:96px"><div class="w"><h2>Parlons de votre situation, sans engagement.</h2><a class="btn" href="contact.html">Prendre rendez-vous</a></div></section>
+<section class="cta2" style="margin-top:96px"><div class="w"><h2>Parlons de votre situation, sans engagement.</h2><a class="btn" href="contact.html?origine=partenaires">Prendre rendez-vous</a></div></section>
 </main>
 <footer>
 <div class="w fgd">
@@ -259,7 +259,21 @@ window.dataLayer=window.dataLayer||[];
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';let ev=null;
 if(h.startsWith('tel:'))ev='clic_telephone';else if(h.startsWith('mailto:'))ev='clic_email';else if(h.indexOf('contact.html')===0)ev='demande_rendez_vous';
 if(ev)window.dataLayer.push({event:ev,page:location.pathname});});
-const f=document.querySelector('form.f');if(f)f.addEventListener('submit',()=>window.dataLayer.push({event:'envoi_formulaire'}));
+}
+</script>
+<script>
+{/* Attribution commerciale : enregistre la première page vue, la source et les paramètres de campagne de la visite,
+   UNIQUEMENT si le visiteur a accepté la mesure d'audience (window.SBS_CONSENT.mesure === true, à positionner par le futur bandeau de consentement). */
+const ok = () => window.SBS_CONSENT && window.SBS_CONSENT.mesure === true;
+function save() {
+  try {
+    if (!ok() || sessionStorage.getItem('sbs_attr')) return;
+    const q = new URLSearchParams(location.search), u = {};
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','msclkid'].forEach(k => { if (q.get(k)) u[k] = q.get(k); });
+    sessionStorage.setItem('sbs_attr', JSON.stringify({ page_entree: location.pathname, referent: document.referrer || null, parametres: u, premiere_visite: new Date().toISOString() }));
+  } catch (e) {}
+}
+save(); window.addEventListener('sbs:consentement', save);
 }
 </script>
 </body>

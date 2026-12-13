@@ -87,6 +87,7 @@ table.dt tr.t td{font-weight:600;border-top:1.5px solid #1B3A6B}
 <link rel="preload" as="image" href="hero.webp">
 <script type="application/ld+json">{"@type": "AccountingService", "name": "SBS Finances", "address": {"@type": "PostalAddress", "streetAddress": "3 rue Sacrot", "postalCode": "94160", "addressLocality": "Saint-Mandé", "addressRegion": "Île-de-France", "addressCountry": "FR"}, "areaServed": ["Saint-Mandé", "Vincennes", "Paris", "Val-de-Marne"], "founder": {"@type": "Person", "name": "Brian Sberro", "jobTitle": "Expert-comptable"}, "knowsAbout": ["Expertise comptable", "Fiscalité", "Holding", "Intégration fiscale", "SCI", "Pilotage financier", "Prévision de trésorerie"], "@context": "https://schema.org", "@id": "https://sbsfinances.github.io/sbs-finances/v2/#cabinet", "url": "https://sbsfinances.github.io/sbs-finances/v2/", "image": "https://sbsfinances.github.io/sbs-finances/v2/logo.png", "logo": "https://sbsfinances.github.io/sbs-finances/v2/logo.png"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://sbsfinances.github.io/sbs-finances/v2/#organisation", "name": "SBS Finances", "url": "https://sbsfinances.github.io/sbs-finances/v2/", "logo": "https://sbsfinances.github.io/sbs-finances/v2/logo.png"}</script>
+<style>.fd .fg{grid-template-columns:1fr;max-width:900px}</style>
 </head>
 <body>
 
@@ -131,9 +132,9 @@ nav.mn{display:flex;align-items:center;gap:34px}
 <div class="pan"><a href="creation-structuration-transmission.html">Créateur d’entreprise</a><a href="pilotage-direction-financiere.html">Dirigeant de PME</a><a href="groupes-holdings.html">Groupe de sociétés</a><a href="immobilier-patrimoine.html">Investisseur immobilier</a><a href="changer-expert-comptable.html">Vous changez d’expert-comptable</a></div></div>
 <div class="dd"><button type="button" aria-expanded="false">Ressources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <div class="pan"><a href="actualites.html#reglementaire">Actualités</a><a href="actualites.html#fiches">Fiches conseils</a><a href="prevision-tresorerie.html">Guide : prévision de trésorerie</a><a href="ressources.html#documentation">Documentation</a><a href="questions.html">Questions fréquentes</a></div></div>
-<a class="btn" href="contact.html">Prendre rendez-vous</a>
+<a class="btn" href="contact.html?origine=index">Prendre rendez-vous</a>
 </nav>
-<a class="btn" href="contact.html"><span class="l">Prendre rendez-vous</span><span class="m">Rendez-vous</span></a>
+<a class="btn" href="contact.html?origine=index"><span class="l">Prendre rendez-vous</span><span class="m">Rendez-vous</span></a>
 <button class="burger" id="bg" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mn"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div>
 </header>
@@ -155,7 +156,7 @@ nav.mn{display:flex;align-items:center;gap:34px}
 <p class="eye">Cabinet d’expertise comptable — Saint-Mandé · Paris</p>
 <h1 id="h1">Votre expert‑comptable, à chaque étape de votre développement.</h1>
 <p class="lead">SBS Finances accompagne les entrepreneurs, les dirigeants de PME et les groupes de sociétés dans la gestion, la structuration et le développement de leur activité.</p>
-<div class="hb2"><a class="btn" href="contact.html">Prendre rendez-vous</a><a class="btn o" href="cabinet.html">Découvrir le cabinet</a></div>
+<div class="hb2"><a class="btn" href="contact.html?origine=index">Prendre rendez-vous</a><a class="btn o" href="cabinet.html">Découvrir le cabinet</a></div>
 </div>
 <div class="hi" role="img" aria-label="Architecture contemporaine en verre, vue vers le ciel"></div>
 </div>
@@ -309,13 +310,12 @@ nav.mn{display:flex;align-items:center;gap:34px}
 </style>
 <section class="fd" aria-labelledby="h-fond">
 <div class="w fg">
-<div class="ph rv" role="img" aria-label="Emplacement de la photographie de Brian Sberro">Photographie professionnelle de Brian Sberro</div>
 <div class="rv">
 <p class="eye">Un mot du fondateur</p>
 <h2 id="h-fond">Une relation durable, fondée sur la qualité du conseil.</h2>
 <p class="fq">« Après plus de huit années passées aux côtés de dirigeants d’entreprises, j’ai créé SBS Finances avec une conviction simple. Un dirigeant doit pouvoir compter sur son expert-comptable tout au long de l’année, notamment lorsque les décisions importantes se présentent.</p>
 <p class="fq">Mon ambition est de construire avec chaque client une relation durable, fondée sur la disponibilité, la compréhension de son activité et la qualité du conseil. »</p>
-<div class="sig"><span class="s" aria-hidden="true">Brian Sberro</span><span class="ph-note">Emplacement de la signature manuscrite</span><b>Brian Sberro</b><span>Expert-comptable et fondateur de SBS Finances</span></div>
+<div class="sig"><b>Brian Sberro</b><span>Expert-comptable et fondateur de SBS Finances</span></div>
 <p style="margin-top:28px"><a class="lnk" href="cabinet.html">Découvrir le cabinet <span class="arrow">→</span></a></p>
 </div>
 </div>
@@ -403,8 +403,8 @@ nav.mn{display:flex;align-items:center;gap:34px}
 <p class="eye">Prendre rendez-vous</p>
 <h2 id="h-rdv">Parlons de votre entreprise.</h2>
 <p style="color:#C9D3E3;margin:24px 0 36px;max-width:480px">Un premier échange de 30 minutes, au cabinet ou en visio, sans engagement.</p>
-<a class="btn" href="contact.html">Choisir un créneau</a>
-<div class="co"><span>E-mail : <a href="mailto:brian.sberro@sbs-experts.com">brian.sberro@sbs-experts.com</a></span><span>Téléphone : [à compléter]</span><span>3 rue Sacrot, 94160 Saint-Mandé, à la limite de Vincennes et du 12e arrondissement de Paris</span></div>
+<a class="btn" href="contact.html?origine=index">Demander un rendez-vous</a>
+<div class="co"><span>E-mail : <a href="mailto:brian.sberro@sbs-experts.com">brian.sberro@sbs-experts.com</a></span><span>3 rue Sacrot, 94160 Saint-Mandé, à la limite de Vincennes et du 12e arrondissement de Paris</span></div>
 </div>
 <ol class="st rv">
 <li><div><b>Vous nous présentez votre situation</b><span>Votre activité, vos projets et ce qui vous préoccupe.</span></div></li>
@@ -456,7 +456,21 @@ window.dataLayer=window.dataLayer||[];
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';let ev=null;
 if(h.startsWith('tel:'))ev='clic_telephone';else if(h.startsWith('mailto:'))ev='clic_email';else if(h.indexOf('contact.html')===0)ev='demande_rendez_vous';
 if(ev)window.dataLayer.push({event:ev,page:location.pathname});});
-const f=document.querySelector('form.f');if(f)f.addEventListener('submit',()=>window.dataLayer.push({event:'envoi_formulaire'}));
+}
+</script>
+<script>
+{/* Attribution commerciale : enregistre la première page vue, la source et les paramètres de campagne de la visite,
+   UNIQUEMENT si le visiteur a accepté la mesure d'audience (window.SBS_CONSENT.mesure === true, à positionner par le futur bandeau de consentement). */
+const ok = () => window.SBS_CONSENT && window.SBS_CONSENT.mesure === true;
+function save() {
+  try {
+    if (!ok() || sessionStorage.getItem('sbs_attr')) return;
+    const q = new URLSearchParams(location.search), u = {};
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','msclkid'].forEach(k => { if (q.get(k)) u[k] = q.get(k); });
+    sessionStorage.setItem('sbs_attr', JSON.stringify({ page_entree: location.pathname, referent: document.referrer || null, parametres: u, premiere_visite: new Date().toISOString() }));
+  } catch (e) {}
+}
+save(); window.addEventListener('sbs:consentement', save);
 }
 </script>
 </body>

@@ -202,9 +202,9 @@ footer a{color:#C9D3E3;text-decoration:none;display:block;padding:4px 0}footer a
 <div class="pan"><a href="creation-structuration-transmission.html">Créateur d’entreprise</a><a href="pilotage-direction-financiere.html">Dirigeant de PME</a><a href="groupes-holdings.html">Groupe de sociétés</a><a href="immobilier-patrimoine.html">Investisseur immobilier</a><a href="changer-expert-comptable.html">Vous changez d’expert-comptable</a></div></div>
 <div class="dd"><button type="button" aria-expanded="false">Ressources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <div class="pan"><a href="actualites.html#reglementaire">Actualités</a><a href="actualites.html#fiches">Fiches conseils</a><a href="prevision-tresorerie.html">Guide : prévision de trésorerie</a><a href="ressources.html#documentation">Documentation</a><a href="questions.html">Questions fréquentes</a></div></div>
-<a class="btn" href="contact.html">Prendre rendez-vous</a>
+<a class="btn" href="contact.html?origine=questions">Prendre rendez-vous</a>
 </nav>
-<a class="btn" href="contact.html"><span class="l">Prendre rendez-vous</span><span class="m">Rendez-vous</span></a>
+<a class="btn" href="contact.html?origine=questions"><span class="l">Prendre rendez-vous</span><span class="m">Rendez-vous</span></a>
 <button class="burger" id="bg" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mn"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div>
 </header>
@@ -227,7 +227,7 @@ form.f input,form.f textarea,form.f select{font:inherit;font-size:16px;padding:1
 form.f input:focus,form.f textarea:focus,form.f select:focus{outline:2px solid var(--n);outline-offset:1px}
 </style><section class="ph1"><div class="w"><p class="crumb"><a href="index.html">Accueil</a> / <a href="actualites.html">Actualités</a> / Questions</p><h1>Les questions des dirigeants</h1><p class="lead">Les questions qu’on nous pose le plus souvent. Pour votre situation précise, le plus simple reste d’en parler.</p></div></section>
 <div class="w"><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Création et statut</h2><div class="faq"><details><summary>Quelle forme juridique pour mon projet ?</summary><p>Le choix entre entreprise individuelle, SAS et SARL dépend de votre activité, de vos associés, de votre protection sociale et de vos projets. Nous comparons les options avec vous avant de créer.</p></details><details><summary>Président de SAS ou gérant de SARL ?</summary><p>Le président de SAS est assimilé salarié ; le gérant majoritaire de SARL est travailleur non salarié. Les cotisations, la protection sociale et le traitement des dividendes diffèrent.</p></details></div></section><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Rémunération et fiscalité</h2><div class="faq"><details><summary>Rémunération ou dividendes : quel arbitrage cette année ?</summary><p>Il faut regarder vos besoins personnels, le résultat de la société, votre protection sociale et la fiscalité 2026, avec une flat tax à 31,4 %. Voir notre fiche conseil.</p></details><details><summary>Faut-il créer une holding ?</summary><p>Elle est utile pour réinvestir, regrouper des activités ou préparer une transmission. Sans projet de ce type, elle coûte souvent plus qu’elle ne rapporte.</p></details><details><summary>Que se passe-t-il fiscalement si je pars à l’étranger ?</summary><p>Un départ peut déclencher l’exit tax sur certaines plus-values latentes de titres. Il faut l’anticiper avec un avocat fiscaliste ; nous préparons les chiffres et coordonnons.</p></details></div></section><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Immobilier</h2><div class="faq"><details><summary>Acheter ses locaux en direct ou via une SCI ?</summary><p>La SCI qui loue les locaux à votre société est souvent étudiée, car elle sépare le patrimoine immobilier de l’activité. Nous comparons les scénarios, y compris le crédit-bail.</p></details><details><summary>SCI à l’IR ou à l’IS ?</summary><p>Tout dépend de votre horizon de détention et de l’usage des loyers. Voir notre fiche conseil.</p></details></div></section><section class="sec2" style="padding:88px 0 0"><h2 class="rv" style="margin-bottom:8px">Facture électronique</h2><div class="faq"><details><summary>Suis-je concerné par la facture électronique ?</summary><p>Oui, si vous êtes assujetti à la TVA. Réception obligatoire depuis le 1er septembre 2026, émission à partir du 1er septembre 2027 pour les PME et TPE.</p></details></div></section></div>
-<section class="cta2" style="margin-top:96px"><div class="w"><h2>Parlons de votre situation, sans engagement.</h2><a class="btn" href="contact.html">Prendre rendez-vous</a></div></section>
+<section class="cta2" style="margin-top:96px"><div class="w"><h2>Parlons de votre situation, sans engagement.</h2><a class="btn" href="contact.html?origine=questions">Prendre rendez-vous</a></div></section>
 </main>
 <footer>
 <div class="w fgd">
@@ -259,7 +259,21 @@ window.dataLayer=window.dataLayer||[];
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';let ev=null;
 if(h.startsWith('tel:'))ev='clic_telephone';else if(h.startsWith('mailto:'))ev='clic_email';else if(h.indexOf('contact.html')===0)ev='demande_rendez_vous';
 if(ev)window.dataLayer.push({event:ev,page:location.pathname});});
-const f=document.querySelector('form.f');if(f)f.addEventListener('submit',()=>window.dataLayer.push({event:'envoi_formulaire'}));
+}
+</script>
+<script>
+{/* Attribution commerciale : enregistre la première page vue, la source et les paramètres de campagne de la visite,
+   UNIQUEMENT si le visiteur a accepté la mesure d'audience (window.SBS_CONSENT.mesure === true, à positionner par le futur bandeau de consentement). */
+const ok = () => window.SBS_CONSENT && window.SBS_CONSENT.mesure === true;
+function save() {
+  try {
+    if (!ok() || sessionStorage.getItem('sbs_attr')) return;
+    const q = new URLSearchParams(location.search), u = {};
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','msclkid'].forEach(k => { if (q.get(k)) u[k] = q.get(k); });
+    sessionStorage.setItem('sbs_attr', JSON.stringify({ page_entree: location.pathname, referent: document.referrer || null, parametres: u, premiere_visite: new Date().toISOString() }));
+  } catch (e) {}
+}
+save(); window.addEventListener('sbs:consentement', save);
 }
 </script>
 </body>
