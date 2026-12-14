@@ -1,0 +1,10 @@
+# Redirections permanentes — générées par production.py
+/accueil-v2.html  /  301!
+/comptabilite.html  /expertise-comptable.html  301!
+/fiscalite.html  /fiscalite-strategie-fiscale.html  301!
+/immobilier.html  /immobilier-patrimoine.html  301!
+/juridique.html  /creation-structuration-transmission.html  301!
+/missions.html  /#expertises  301!
+/social.html  /social-ressources-humaines.html  301!
+/v2/*  /:splat  301!
+/v2  /  301!

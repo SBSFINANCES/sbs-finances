@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sbsfinances.github.io/sbs-finances/sitemap.xml
+Sitemap: https://www.sbs-experts.com/sitemap.xml
