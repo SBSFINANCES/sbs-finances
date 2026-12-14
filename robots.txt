@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sbsfinances.github.io/sbs-finances/sitemap.xml
