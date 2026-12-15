@@ -266,7 +266,8 @@ save(); window.addEventListener('sbs:consentement', save);
 /* Connexion du formulaire au CRM.
    CRM_ENDPOINT : adresse HTTPS de l'API du CRM qui enregistre la demande (à renseigner). Tant qu'elle est vide,
    le formulaire ouvre la messagerie du visiteur et AUCUN événement de conversion n'est envoyé. */
-const CRM_ENDPOINT = "https://sbs-one.netlify.app/api/public/leads";
+const CRM_ENDPOINT = "https://app.sbs-experts.com/api/public/leads";
+const CRM_SECOURS = "https://sbs-one.netlify.app/api/public/leads"; /* adresse technique de secours */
 const OPEN = Date.now();
 const f = document.getElementById('crm-form'), msg = document.getElementById('crm-msg'), btn = f.querySelector('button[type=submit]');
 const ORIG = {"expertise-comptable": "expertise-comptable", "fiscalite-strategie-fiscale": "fiscalite", "pilotage-direction-financiere": "pilotage", "creation-structuration-transmission": "creation", "groupes-holdings": "groupes-holdings", "immobilier-patrimoine": "immobilier", "social-ressources-humaines": "social", "facturation-electronique": "facturation-electronique", "prevision-tresorerie": "tresorerie", "missions-ponctuelles": "mission-ponctuelle", "changer-expert-comptable": "changement-expert-comptable", "creer-une-holding": "groupes-holdings", "sci-ir-ou-is": "immobilier", "remuneration-ou-dividendes": "fiscalite", "facture-electronique-calendrier": "facturation-electronique"};
@@ -298,11 +299,16 @@ f.addEventListener('submit', async e => {
     const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() });
     if (!r.ok) throw new Error(r.status);
   }
-  async function toCrm() {
-    const r = await fetch(CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+  async function postCrm(url) {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const j = await r.json().catch(() => ({}));
-    if (!(r.ok && j.status === 'ok')) throw new Error(r.status);
+    if (!(r.ok && j.status === 'ok')) { const e = new Error(r.status); e.reponse = true; throw e; }
     return j.reference || null;
+  }
+  async function toCrm() {
+    /* Adresse principale, puis adresse de secours seulement si la première est injoignable (pas de doublon). */
+    try { return await postCrm(CRM_ENDPOINT); }
+    catch (e) { if (e.reponse) throw e; return postCrm(CRM_SECOURS); }
   }
   if (!CRM_ENDPOINT && !onNetlify) {
     const a = document.querySelector('a[href^="mailto:"]');
