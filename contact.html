@@ -266,7 +266,7 @@ save(); window.addEventListener('sbs:consentement', save);
 /* Connexion du formulaire au CRM.
    CRM_ENDPOINT : adresse HTTPS de l'API du CRM qui enregistre la demande (à renseigner). Tant qu'elle est vide,
    le formulaire ouvre la messagerie du visiteur et AUCUN événement de conversion n'est envoyé. */
-const CRM_ENDPOINT = "";
+const CRM_ENDPOINT = "https://sbs-one.netlify.app/api/public/leads";
 const OPEN = Date.now();
 const f = document.getElementById('crm-form'), msg = document.getElementById('crm-msg'), btn = f.querySelector('button[type=submit]');
 const ORIG = {"expertise-comptable": "expertise-comptable", "fiscalite-strategie-fiscale": "fiscalite", "pilotage-direction-financiere": "pilotage", "creation-structuration-transmission": "creation", "groupes-holdings": "groupes-holdings", "immobilier-patrimoine": "immobilier", "social-ressources-humaines": "social", "facturation-electronique": "facturation-electronique", "prevision-tresorerie": "tresorerie", "missions-ponctuelles": "mission-ponctuelle", "changer-expert-comptable": "changement-expert-comptable", "creer-une-holding": "groupes-holdings", "sci-ir-ou-is": "immobilier", "remuneration-ou-dividendes": "fiscalite", "facture-electronique-calendrier": "facturation-electronique"};
@@ -287,23 +287,24 @@ f.addEventListener('submit', async e => {
     consentement: f.consentement.checked, page_conversion: location.pathname, origine: origine,
     date_demande: new Date().toISOString(), attribution: attribution()
   };
-  if (!CRM_ENDPOINT && /(^|\.)sbs-experts\.com$|netlify\.app$/.test(location.hostname)) {
-    btn.disabled = true; say('Envoi en cours…', true);
-    try {
-      const a = data.attribution;
-      const p = new URLSearchParams({ 'form-name': 'contact', nom: data.nom, societe: data.societe, email: data.email, telephone: data.telephone,
-        besoin: data.prestation_libelle, message: data.message, consentement: data.consentement ? 'Oui' : 'Non',
-        page: data.page_conversion, origine: data.origine || 'accès direct', date: new Date(data.date_demande).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
-        suivi: a ? JSON.stringify(a) : 'non disponible (mesure d’audience refusée ou non activée)', code_prestation: data.prestation });
-      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() });
-      if (!r.ok) throw new Error(r.status);
-      const ref = 'SBS-' + Date.now().toString(36).toUpperCase();
-      f.reset(); say('Merci, votre demande est bien enregistrée. Nous revenons vers vous rapidement.', true);
-      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'demande_enregistree', prestation: data.prestation, reference: ref });
-    } catch (err) { say('Votre demande n’a pas pu être envoyée. Merci de réessayer ou de nous appeler au 06 27 57 42 31.', false); }
-    btn.disabled = false; return;
+  const onNetlify = /(^|\.)sbs-experts\.com$|netlify\.app$/.test(location.hostname);
+  /* Copie de sécurité dans Netlify Forms : la demande est conservée même si le CRM ne répond pas. */
+  async function toNetlify() {
+    const a = data.attribution;
+    const p = new URLSearchParams({ 'form-name': 'contact', nom: data.nom, societe: data.societe, email: data.email, telephone: data.telephone,
+      besoin: data.prestation_libelle, message: data.message, consentement: data.consentement ? 'Oui' : 'Non',
+      page: data.page_conversion, origine: data.origine || 'accès direct', date: new Date(data.date_demande).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
+      suivi: a ? JSON.stringify(a) : 'non disponible (mesure d’audience refusée ou non activée)', code_prestation: data.prestation });
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() });
+    if (!r.ok) throw new Error(r.status);
   }
-  if (!CRM_ENDPOINT) {
+  async function toCrm() {
+    const r = await fetch(CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (!(r.ok && j.status === 'ok')) throw new Error(r.status);
+    return j.reference || null;
+  }
+  if (!CRM_ENDPOINT && !onNetlify) {
     const a = document.querySelector('a[href^="mailto:"]');
     const to = a ? a.getAttribute('href').replace('mailto:', '') : '';
     const body = `Nom : ${data.nom}\nSociété : ${data.societe}\nE-mail : ${data.email}\nTéléphone : ${data.telephone}\nBesoin : ${data.prestation_libelle}\n\n${data.message}`;
@@ -312,14 +313,17 @@ f.addEventListener('submit', async e => {
     return;
   }
   btn.disabled = true; say('Envoi en cours…', true);
-  try {
-    const r = await fetch(CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok && j.status === 'ok') {
-      f.reset(); say('Merci, votre demande est bien enregistrée. Vous allez recevoir un e-mail de confirmation.', true);
-      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'demande_enregistree', prestation: data.prestation, reference: j.reference || null });
-    } else { say('Votre demande n’a pas pu être enregistrée. Merci de réessayer ou de nous écrire directement.', false); }
-  } catch (err) { say('Votre demande n’a pas pu être envoyée. Merci de réessayer ou de nous écrire directement.', false); }
+  const [crm, copie] = await Promise.allSettled([
+    CRM_ENDPOINT ? toCrm() : Promise.reject(new Error('CRM non configuré')),
+    onNetlify ? toNetlify() : Promise.reject(new Error('hors Netlify')),
+  ]);
+  if (crm.status === 'fulfilled' || copie.status === 'fulfilled') {
+    const ref = (crm.status === 'fulfilled' && crm.value) || ('SBS-' + Date.now().toString(36).toUpperCase());
+    f.reset(); say('Merci, votre demande est bien enregistrée. Nous revenons vers vous rapidement.', true);
+    window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'demande_enregistree', prestation: data.prestation, reference: ref });
+  } else {
+    say('Votre demande n’a pas pu être envoyée. Merci de réessayer ou de nous appeler au 06 27 57 42 31.', false);
+  }
   btn.disabled = false;
 });
 }
