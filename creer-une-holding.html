@@ -299,7 +299,7 @@ if(a==='accepter')save(true,true);else if(a==='refuser')save(false,false);
 else if(a==='perso'){var o=document.getElementById('sbs-cc-opts');o.hidden=!o.hidden;b.setAttribute('aria-expanded',String(!o.hidden));box.querySelector('[data-cc="valider"]').hidden=o.hidden;}
 else if(a==='valider')save(document.getElementById('cc-mesure').checked,document.getElementById('cc-pub').checked);});
 document.addEventListener('click',function(e){if(e.target.closest('[data-cc-open]')){e.preventDefault();open();}});
-var c=read();if(c)apply(c);else{window.SBS_CONSENT={mesure:false,publicite:false};open();}
+var c=read();if(c)apply(c);else{window.SBS_CONSENT={mesure:false,publicite:false};/* Affichage après chargement des polices : évite que le bandeau bouge (CLS). */var f=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,2500);})]):Promise.resolve();f.then(open,open);}
 })();
 </script>
 </body>
