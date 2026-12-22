@@ -237,18 +237,29 @@ window.dataLayer.push({event:ev,emplacement:z,page:location.pathname,libelle:(a.
 }
 </script>
 <script>
-{/* Attribution commerciale : enregistre la première page vue, la source et les paramètres de campagne de la visite,
-   UNIQUEMENT si le visiteur a accepté la mesure d'audience (window.SBS_CONSENT.mesure === true, à positionner par le futur bandeau de consentement). */
-const ok = () => window.SBS_CONSENT && window.SBS_CONSENT.mesure === true;
-function save() {
+{/* Attribution commerciale, selon le choix du visiteur :
+   - mesure d'audience acceptée : première page vue, site d'origine et paramètres de campagne (utm_*) ;
+   - publicité acceptée : identifiants de clic publicitaire (gclid, gbraid, wbraid, fbclid, msclkid) ;
+   - choix refusé ou retiré : les données correspondantes sont effacées. */
+const K = 'sbs_attr', UTM = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'], ADS = ['gclid','gbraid','wbraid','fbclid','msclkid'];
+const q0 = new URLSearchParams(location.search), ref0 = document.referrer || null, page0 = location.pathname;
+function sync() {
   try {
-    if (!ok() || sessionStorage.getItem('sbs_attr')) return;
-    const q = new URLSearchParams(location.search), u = {};
-    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','msclkid'].forEach(k => { if (q.get(k)) u[k] = q.get(k); });
-    sessionStorage.setItem('sbs_attr', JSON.stringify({ page_entree: location.pathname, referent: document.referrer || null, parametres: u, premiere_visite: new Date().toISOString() }));
+    const c = window.SBS_CONSENT; if (!c) return;
+    if (!c.mesure && !c.publicite) { sessionStorage.removeItem(K); return; }
+    let a = null; try { a = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {}
+    if (!a) a = { page_entree: null, referent: null, parametres: {}, premiere_visite: null };
+    a.parametres = a.parametres || {};
+    if (c.mesure) {
+      if (!a.premiere_visite) { a.page_entree = page0; a.referent = ref0; a.premiere_visite = new Date().toISOString(); }
+      UTM.forEach(k => { if (!a.parametres[k] && q0.get(k)) a.parametres[k] = q0.get(k); });
+    } else { a.page_entree = null; a.referent = null; a.premiere_visite = null; UTM.forEach(k => delete a.parametres[k]); }
+    if (c.publicite) ADS.forEach(k => { if (!a.parametres[k] && q0.get(k)) a.parametres[k] = q0.get(k); });
+    else ADS.forEach(k => delete a.parametres[k]);
+    sessionStorage.setItem(K, JSON.stringify(a));
   } catch (e) {}
 }
-save(); window.addEventListener('sbs:consentement', save);
+sync(); window.addEventListener('sbs:consentement', sync);
 }
 </script>
 <style>.wa{position:fixed;right:20px;top:101px;bottom:auto;z-index:40;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,37,71,.25);transition:transform .2s}.wa:hover{transform:scale(1.06);color:#fff}.wa:focus-visible{outline:3px solid #1B3A6B;outline-offset:3px}@media(max-width:560px){.wa{right:14px;top:97px;bottom:auto;width:52px;height:52px}}</style><a class="wa" href="https://wa.me/33627574231" target="_blank" rel="noopener" aria-label="Écrire à SBS Finances sur WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.6-2c1.9 1 4.1 1.6 6.4 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.9 1.2 1.2-3.8-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.5-11 10.5zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6 0-.1-.3-.2-.6-.4z"/></svg></a>
