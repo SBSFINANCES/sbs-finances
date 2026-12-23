@@ -200,7 +200,7 @@ form.f input:focus,form.f textarea:focus,form.f select:focus{outline:2px solid v
 <label for="c-soc">Société<input id="c-soc" name="societe" autocomplete="organization"></label>
 <label for="c-mail">E-mail<input id="c-mail" name="email" type="email" autocomplete="email" required></label>
 <label for="c-tel">Téléphone <span style="font-weight:400;color:var(--t)">(facultatif)</span><input id="c-tel" name="telephone" type="tel" autocomplete="tel"></label>
-<label for="c-sujet">Votre besoin<select id="c-sujet" name="prestation"><option value="expertise-comptable">Expertise comptable et externalisation</option><option value="fiscalite">Fiscalité et stratégie fiscale</option><option value="pilotage">Pilotage et direction financière</option><option value="creation">Création, structuration et transmission</option><option value="groupes-holdings">Groupes et holdings</option><option value="immobilier">Immobilier et patrimoine</option><option value="social">Social et ressources humaines</option><option value="facturation-electronique">Facturation électronique</option><option value="tresorerie">Prévision de trésorerie</option><option value="mission-ponctuelle">Mission ponctuelle</option><option value="changement-expert-comptable">Changement d’expert-comptable</option><option value="autre">Autre demande</option></select></label>
+<label for="c-sujet">Votre besoin<select id="c-sujet" name="prestation"><option value="">Précisez votre besoin (facultatif)</option><option value="expertise-comptable">Expertise comptable et externalisation</option><option value="fiscalite">Fiscalité et stratégie fiscale</option><option value="pilotage">Pilotage et direction financière</option><option value="creation">Création, structuration et transmission</option><option value="groupes-holdings">Groupes et holdings</option><option value="immobilier">Immobilier et patrimoine</option><option value="social">Social et ressources humaines</option><option value="facturation-electronique">Facturation électronique</option><option value="tresorerie">Prévision de trésorerie</option><option value="mission-ponctuelle">Mission ponctuelle</option><option value="changement-expert-comptable">Changement d’expert-comptable</option><option value="rattrapage">Rattrapage d’une comptabilité en retard</option><option value="pennylane-transfert">Reprise d’un dossier Pennylane existant</option><option value="pennylane-mise-en-place">Mise en place de Pennylane</option><option value="autre">Autre demande</option></select></label>
 <label for="c-msg">Votre message<textarea id="c-msg" name="message" rows="5"></textarea></label>
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="c-site">Ne pas remplir<input id="c-site" name="site_web" tabindex="-1" autocomplete="off"></label></div>
 <label for="c-rgpd" style="display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--t)"><input id="c-rgpd" name="consentement" type="checkbox" required style="width:20px;height:20px;margin-top:2px;flex:none">J’accepte que SBS Finances utilise ces informations pour répondre à ma demande. Elles ne sont ni vendues ni cédées. <a href="mentions-legales.html">En savoir plus</a></label>
@@ -280,9 +280,17 @@ sync(); window.addEventListener('sbs:consentement', sync);
 const CRM_ENDPOINT = "https://app.sbs-experts.com/api/public/leads";
 const CRM_SECOURS = "https://sbs-one.netlify.app/api/public/leads"; /* adresse technique de secours */
 const f = document.getElementById('crm-form'), msg = document.getElementById('crm-msg'), btn = f.querySelector('button[type=submit]');
-const ORIG = {"expertise-comptable": "expertise-comptable", "fiscalite-strategie-fiscale": "fiscalite", "pilotage-direction-financiere": "pilotage", "creation-structuration-transmission": "creation", "groupes-holdings": "groupes-holdings", "immobilier-patrimoine": "immobilier", "social-ressources-humaines": "social", "facturation-electronique": "facturation-electronique", "prevision-tresorerie": "tresorerie", "missions-ponctuelles": "mission-ponctuelle", "changer-expert-comptable": "changement-expert-comptable", "creer-une-holding": "groupes-holdings", "sci-ir-ou-is": "immobilier", "remuneration-ou-dividendes": "fiscalite", "facture-electronique-calendrier": "facturation-electronique"};
-const qs = new URLSearchParams(location.search), origine = qs.get('origine') || '';
-if (ORIG[origine]) f.prestation.value = ORIG[origine];
+/* ORIG (page du bouton → besoin) et CODES (besoin précis → code accepté par le CRM) sont injectés par crm.py. */
+const ORIG = {"expertise-comptable": "expertise-comptable", "fiscalite-strategie-fiscale": "fiscalite", "pilotage-direction-financiere": "pilotage", "creation-structuration-transmission": "creation", "groupes-holdings": "groupes-holdings", "immobilier-patrimoine": "immobilier", "social-ressources-humaines": "social", "facturation-electronique": "facturation-electronique", "prevision-tresorerie": "tresorerie", "missions-ponctuelles": "mission-ponctuelle", "changer-expert-comptable": "changement-expert-comptable", "changer-expert-comptable-debut-annee": "changement-expert-comptable", "fin-ca12-tva-2027": "expertise-comptable", "comptabilite-en-retard": "rattrapage", "rattrapage-comptable": "rattrapage", "expert-comptable-pennylane": "pennylane-mise-en-place", "controle-fiscal": "fiscalite", "premier-bilan-comptable": "creation", "creer-une-holding": "groupes-holdings", "sci-ir-ou-is": "immobilier", "remuneration-ou-dividendes": "fiscalite", "facture-electronique-calendrier": "facturation-electronique"};
+const CODES = {"rattrapage": "expertise-comptable", "pennylane-transfert": "changement-expert-comptable", "pennylane-mise-en-place": "expertise-comptable"};
+const qs = new URLSearchParams(location.search), origine = /^[a-z0-9-]{1,60}$/.test(qs.get('origine') || '') ? qs.get('origine') : '';
+/* Ordre de priorité : choix manuel du visiteur, puis besoin précisé sur le bouton (?motif=), puis page d'origine.
+   Seule une valeur déjà présente dans la liste est acceptée ; rien de l'adresse n'est écrit dans la page. */
+const permis = v => !!v && [...f.prestation.options].some(o => o.value === v);
+const motifUrl = qs.get('motif') || '';
+if (permis(motifUrl)) f.prestation.value = motifUrl;
+else if (permis(ORIG[origine])) f.prestation.value = ORIG[origine];
+const besoin = () => { const v = f.prestation.value; return { motif: v || 'non-precise', code: CODES[v] || v || 'autre', libelle: v ? f.prestation.options[f.prestation.selectedIndex].text : 'Besoin non précisé' }; };
 const say = (t, ok) => { msg.textContent = t; msg.style.color = ok ? '#1F7A4D' : '#B2442E'; };
 function attribution() {
   /* Le choix du visiteur est relu au moment de l'envoi : paramètres de campagne seulement si la mesure est acceptée,
@@ -303,7 +311,7 @@ f.addEventListener('submit', async e => {
   if (f.site_web.value) { say('Merci, votre demande a bien été prise en compte.', true); return; }
   const data = {
     nom: f.nom.value.trim(), societe: f.societe.value.trim(), email: f.email.value.trim(), telephone: f.telephone.value.trim(),
-    prestation: f.prestation.value, prestation_libelle: f.prestation.options[f.prestation.selectedIndex].text, message: f.message.value.trim(),
+    prestation: besoin().code, prestation_libelle: besoin().libelle, motif: besoin().motif, message: f.message.value.trim(),
     consentement: f.consentement.checked, page_conversion: location.pathname, origine: origine,
     date_demande: new Date().toISOString(), attribution: attribution()
   };
@@ -314,7 +322,7 @@ f.addEventListener('submit', async e => {
     const p = new URLSearchParams({ 'form-name': 'contact', nom: data.nom, societe: data.societe, email: data.email, telephone: data.telephone,
       besoin: data.prestation_libelle, message: data.message, consentement: data.consentement ? 'Oui' : 'Non',
       page: data.page_conversion, origine: data.origine || 'accès direct', date: new Date(data.date_demande).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
-      suivi: a ? JSON.stringify(a) : 'non disponible (mesure d’audience refusée ou non activée)', code_prestation: data.prestation });
+      suivi: a ? JSON.stringify(a) : 'non disponible (mesure d’audience refusée ou non activée)', code_prestation: data.prestation, motif: data.motif });
     const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() });
     if (!r.ok) throw new Error(r.status);
   }
@@ -347,8 +355,8 @@ f.addEventListener('submit', async e => {
     window.dataLayer = window.dataLayer || [];
     /* Conversion : uniquement quand le CRM confirme la création de la demande (référence renvoyée).
        Copie de secours seule, ou réponse sans référence : événement distinct, qui ne compte pas comme conversion. */
-    if (crm.status === 'fulfilled' && crm.value) window.dataLayer.push({ event: 'demande_enregistree', prestation: data.prestation, reference: crm.value });
-    else window.dataLayer.push({ event: 'demande_copie_secours', prestation: data.prestation, crm: crm.status === 'fulfilled' ? 'sans-reference' : 'indisponible' });
+    if (crm.status === 'fulfilled' && crm.value) window.dataLayer.push({ event: 'demande_enregistree', prestation: data.prestation, motif: data.motif, reference: crm.value });
+    else window.dataLayer.push({ event: 'demande_copie_secours', prestation: data.prestation, motif: data.motif, crm: crm.status === 'fulfilled' ? 'sans-reference' : 'indisponible' });
   } else {
     say('Votre demande n’a pas pu être envoyée. Merci de réessayer ou de nous appeler au 06 27 57 42 31.', false);
   }
